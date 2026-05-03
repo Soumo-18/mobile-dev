@@ -1,30 +1,34 @@
-import React, { useState } from "react"
+import React from 'react'
+import { useState,useEffect } from 'react'
+import GithubProfile from './GithubProfile'
+const App = () => {
 
-function App() {
-const [darkMode,setDarkMode] = useState(false)
+    const [isLoading,setIsLoading] = useState(false)
+    const[data,setData] = useState(null)
 
-const onToggleTheme = () => {
-    setDarkMode(!darkMode)
-    console.log(darkMode)
-}
+    useEffect( () => {
+        const fetchGithubData = async () => {
+            try {
+                setIsLoading(true)
+                const response = await fetch("https://api.github.com/users/soumo-18")
+                const data = await response.json()
+                console.log(data)
+                setData(data)
+                
+            } catch (error) {
+                console.log(error)
+            } finally{
+                setIsLoading(false)
+            }
+        }
 
-    return (
-        <div 
-        style={{
-            height: "100vh",        
-            backgroundColor: darkMode ? "rgb(3, 4, 3)" : "#ffffff",
-            color: darkMode ? "#fbfbfb" : "rgb(18, 26, 18)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            transition:"0.5s"
-        }}>
-            <h1>Welcome TO MOBILE DEV!!!!!</h1>  
-            <button onClick={onToggleTheme}>Toogle Theme</button>
-            
-        </div>
-    )
+        fetchGithubData()
+    }, [])
+
+  return (
+     <GithubProfile data={data} isLoading={isLoading} />
+    
+  )
 }
 
 export default App
