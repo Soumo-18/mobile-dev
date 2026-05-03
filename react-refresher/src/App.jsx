@@ -3,7 +3,7 @@ import React, { useState } from "react"
 function App() {
 const [darkMode,setDarkMode] = useState(false)
 
-function onToggleTheme() {
+const onToggleTheme = () => {
     setDarkMode(!darkMode)
     console.log(darkMode)
 }
